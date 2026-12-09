@@ -1,0 +1,8 @@
+[build]
+  command = "node scripts/make-config.js"
+  publish = "."
+
+[[headers]]
+  for = "/assets/app/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burmalda — Minecraft сервер</title>
+<meta name="description" content="Burmalda — приватный Minecraft-сервер в стиле Vanilla+. Новые механики, дружное комьюнити, вход по заявке в Discord.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burmalda">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Burmalda — Minecraft сервер">
+<meta property="og:description" content="Сервер в стиле Vanilla+ для тех, кто любит настоящий Minecraft — но чуточку интереснее. Вход по заявке в Discord.">
+<meta property="og:url" content="https://vanillaburmalda.netlify.app/">
+<meta property="og:image" content="https://vanillaburmalda.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Burmalda — Minecraft сервер">
+<meta name="twitter:description" content="Сервер в стиле Vanilla+ для тех, кто любит настоящий Minecraft — но чуточку интереснее.">
+<meta name="twitter:image" content="https://vanillaburmalda.netlify.app/assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp">
+<link rel="stylesheet" href="assets/app/social.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Rubik:wght@700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#000;--surface:#0a0a0a;--text:#fff;--muted:#a8a8a8;--line:#262626;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 18px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-shadow:0 0 10px rgba(255,255,255,.35);overflow-x:hidden}
+.hero{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px;background:radial-gradient(ellipse at 50% 30%,#1a1a1a 0%,#000 70%)}
+.hero h1{font-size:clamp(44px,10vw,110px);font-weight:600;letter-spacing:.06em;margin:0 0 16px;text-shadow:0 0 18px rgba(255,255,255,.7),0 0 50px rgba(255,255,255,.35)}
+.hero p{max-width:560px;margin:0 0 30px;color:#d6d6d6}
+.ip{display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ip code{font:600 18px Inter,sans-serif;background:#0b0b0b;border:1px solid #fff;border-radius:10px;padding:12px 18px;box-shadow:0 0 14px rgba(255,255,255,.3)}
+button{font:600 16px Inter,sans-serif;cursor:pointer;background:#fff;color:#000;border:0;border-radius:10px;padding:13px 22px;text-shadow:none;box-shadow:0 0 16px rgba(255,255,255,.45);transition:transform .2s}
+button:active{transform:scale(.97)}
+.hint{margin-top:36px;font-size:14px;color:var(--muted)}
+main{max-width:1840px;margin:0 auto;padding:40px 16px 20px}
+.block{display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,2.6vw,48px);min-height:64vh;margin-bottom:48px;padding:clamp(14px,2vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:32px}
+.block:nth-child(even){flex-direction:row-reverse}
+.pic{position:relative;flex:3 1 0;min-width:0;aspect-ratio:5/4;border:1px solid #3a3a3a;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 40px rgba(255,255,255,.1)}
+.pic img{position:relative;display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pic.contain::before{content:"";position:absolute;inset:-30px;background:var(--bgimg) center/cover;filter:blur(26px) brightness(.55)}
+.pic.contain img{object-fit:contain}
+@media (hover:hover){.pic:hover img{transform:scale(1.07)}}
+.txt{flex:2 1 0;min-width:0;padding:0 clamp(0px,1.2vw,24px)}
+.block[data-photo="off"] .pic{display:none}
+.block[data-photo="off"] .txt{flex:0 1 900px}
+.num{color:var(--muted);font-size:16px;margin-bottom:14px}
+.txt h2{font-size:clamp(34px,4.4vw,64px);line-height:1.1;font-weight:600;margin:0 0 24px;text-shadow:0 0 16px rgba(255,255,255,.65)}
+.txt p{margin:0;font-size:clamp(19px,1.6vw,25px);line-height:1.75;color:#ececec}
+.soon{color:var(--muted)}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+.hero{position:relative;min-height:100vh;min-height:100svh;justify-content:space-between;overflow:hidden;padding:clamp(28px,7vh,80px) 20px clamp(28px,6vh,60px);background:#000;text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 28px rgba(255,255,255,.25)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.85) 90%,#000 100%)}
+.hero>div{position:relative;z-index:3}
+.hero h1{margin:0 0 10px}.hero p{margin:0 auto;max-width:560px}
+.hero-bot{display:flex;flex-direction:column;align-items:center;gap:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.chip{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 18px;font-size:16px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.btn{position:relative;overflow:hidden;display:inline-block;text-decoration:none;font:600 16px Inter,sans-serif;border-radius:12px;padding:14px 26px;color:#000;background:#fff;text-shadow:none;box-shadow:0 0 18px rgba(255,255,255,.45);transition:transform .25s,box-shadow .25s,background .25s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 28px rgba(255,255,255,.55)}
+.btn:hover::after{left:130%}
+.btn:active{transform:translateY(0) scale(.96)}
+.btn.discord{background:#5865f2;color:#fff;box-shadow:0 0 20px rgba(88,101,242,.6)}
+.btn.discord:hover{box-shadow:0 8px 30px rgba(88,101,242,.85)}
+.sec{padding:clamp(24px,4vw,60px) 0;margin-bottom:40px}
+.sec-title{font-size:clamp(34px,4.4vw,64px);line-height:1.1;font-weight:600;margin:0 0 32px;text-align:center;text-shadow:0 0 16px rgba(255,255,255,.65)}
+.rules{counter-reset:r;list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;gap:14px}
+.rules li{counter-increment:r;display:flex;gap:22px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,30px);font-size:clamp(18px,1.5vw,22px);transition:border-color .3s,transform .3s}
+.rules li:hover{border-color:#777;transform:translateX(6px)}
+.rules li::before{content:counter(r);flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:600;box-shadow:0 0 14px rgba(255,255,255,.35)}
+.rules li p{margin:0;padding-top:8px}
+.gal{max-width:2000px;margin:0 auto;padding:0 clamp(12px,2vw,32px) 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,22px)}
+.tile{position:relative;display:block;padding:0;border:1px solid #3a3a3a;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#0e0e0e;box-shadow:none}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.tile:hover img{transform:scale(1.08)}}
+.tile.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px}
+.pic,.tile:not(.empty){cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:8px;transform:scale(.96);transition:transform .35s}
+.lb.open img{transform:none}
+.lb button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;padding:0;font-size:20px}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:250;background:#fff;box-shadow:0 0 10px #fff;transform:scaleX(0);transform-origin:0 50%}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.cur{position:fixed;left:0;top:0;z-index:400;pointer-events:none;opacity:0;transition:opacity .3s}
+#cd{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+#cr{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid rgba(255,255,255,.7);transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
+#cr.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(255,255,255,.1)}
+body{animation:pgin .9s ease both}
+.cat{max-width:1000px;margin:0 auto 48px}
+.cat-h{display:flex;align-items:center;gap:18px;margin:0 0 20px;font-size:clamp(22px,2.6vw,36px);font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 16px rgba(255,255,255,.65)}
+.cat-n{flex:none;display:flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 12px;border:1px solid #fff;border-radius:16px;box-shadow:0 0 16px rgba(255,255,255,.35)}
+.rule{display:flex;gap:20px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,26px);margin-bottom:12px;transition:border-color .3s,transform .3s}
+.rule:hover{border-color:#666;transform:translateX(5px)}
+.rn{flex:none;min-width:52px;text-align:center;padding:6px 10px;border-radius:10px;background:#fff;color:#000;font-weight:600;font-size:15px;text-shadow:none}
+.rb{min-width:0;font-size:clamp(17px,1.4vw,21px)}
+.rb h4{margin:0 0 6px;font-size:1.12em;font-weight:600;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.rb p{margin:0 0 8px;color:#ececec}
+.rb ul{margin:6px 0 8px;padding-left:22px;color:#ececec}.rb li{margin:4px 0}
+.pun{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:10px;border-left:4px solid #ff5a5a;background:rgba(255,90,90,.12);color:#ffd2d2;text-shadow:none}
+.pun b{margin-right:10px;text-transform:uppercase;font-size:.78em;letter-spacing:.06em;color:#ff7b7b}
+.warn{max-width:1000px;margin:0 auto 40px;border:1px solid #3a3a3a;border-radius:24px;padding:clamp(18px,3vw,40px);background:linear-gradient(180deg,#101010,#070707)}
+.warn-row{display:flex;gap:16px;align-items:center;margin:10px 0;font-size:clamp(17px,1.4vw,21px)}.warn-row i{font-style:normal;font-size:1.8em}
+.warn-note{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid #333;font-weight:600}
+@media (max-width:560px){.rule{flex-direction:column;gap:10px}}
+.mcard{max-width:1500px;margin:0 auto 48px;background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.mpic{position:relative;aspect-ratio:2/1;overflow:hidden;background:#0e0e0e;cursor:zoom-in}
+.mpic img{position:relative;display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mpic.contain::before{content:"";position:absolute;inset:-30px;background:var(--bgimg) center/cover;filter:blur(26px) brightness(.55)}
+.mpic.contain img{object-fit:contain}
+@media (hover:hover){.mpic:hover img{transform:scale(1.05)}}
+.mbody{padding:clamp(22px,3.5vw,56px)}
+.mbody .num{margin-bottom:10px}
+.mbody h3{font-size:clamp(28px,3.6vw,52px);line-height:1.1;font-weight:600;margin:0 0 18px;text-shadow:0 0 16px rgba(255,255,255,.65)}
+.mbody p{margin:0 0 14px;font-size:clamp(18px,1.6vw,24px);line-height:1.75;color:#ececec}
+.mbody p:last-child{margin-bottom:0}
+@media (max-width:700px){.mpic{aspect-ratio:4/3}.mcard{border-radius:22px;margin-bottom:28px}}
+.page{display:none}.page.active{display:block;animation:pgin .55s ease both}.page.out{display:block;opacity:0;transition:opacity .18s}
+.hero{padding-top:clamp(96px,15vh,160px)}
+main.sub{padding-top:110px}
+#p-gallery .gal{padding-top:110px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(6px,1.2vw,16px);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);text-shadow:none}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:12px;border:1px solid transparent;white-space:nowrap;transition:transform .25s,background .25s,color .25s,box-shadow .25s,border-color .25s}
+.nav a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);transform:translateY(-2px);box-shadow:0 0 16px rgba(255,255,255,.22)}
+.nav a:active{transform:scale(.95)}
+.nav a.main{font-size:19px;padding:12px 32px;border-color:rgba(255,255,255,.7);box-shadow:0 0 14px rgba(255,255,255,.25)}
+.nav a.active{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.55)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:clamp(6px,1.2vw,16px)}
+.ng{display:flex;gap:clamp(4px,1vw,12px)}.ng.l{justify-self:end}.ng.r{justify-self:start}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1200px;margin:0 auto;justify-items:center}
+.pcard{position:relative;width:100%;max-width:340px;aspect-ratio:3/4.6;background:#000;border-radius:30px;padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:20px;border:1px solid rgba(255,255,255,.8);box-shadow:0 0 14px rgba(255,255,255,.35),0 0 54px rgba(255,255,255,.12),inset 0 0 26px rgba(255,255,255,.05);transition:opacity .9s ease,transform .35s ease,box-shadow .35s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 0 20px rgba(255,255,255,.5),0 0 70px rgba(255,255,255,.18),inset 0 0 26px rgba(255,255,255,.06)}
+.phead{width:78%;flex:none;display:flex;align-items:center;justify-content:center}
+.phead img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.7)) drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 28px rgba(255,255,255,.14))}
+.pnick{width:80%;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:#050505;flex:none;display:flex;align-items:center;justify-content:center;padding:0 14px;font:400 13px/1 "Press Start 2P",Impact,system-ui,sans-serif;color:#fff;text-shadow:0 0 4px #fff,0 0 12px rgba(255,255,255,.85),0 0 26px rgba(255,255,255,.5);box-shadow:0 0 14px rgba(255,255,255,.28),inset 0 0 12px rgba(255,255,255,.07);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pquote{width:100%;flex:1 1 auto;min-height:100px;max-height:150px;margin-top:auto;border-radius:22px;border:1px solid rgba(255,255,255,.6);background:#050505;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;font:700 18px/1.4 Rubik,Montserrat,"Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 11px rgba(255,255,255,.6),0 0 24px rgba(255,255,255,.3);box-shadow:0 0 12px rgba(255,255,255,.18),inset 0 0 16px rgba(255,255,255,.05);overflow:hidden}
+@media (max-width:919px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.pgrid{grid-template-columns:1fr}}
+.mpic.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;cursor:default;background:repeating-linear-gradient(45deg,#101010,#101010 14px,#151515 14px,#151515 28px)}
+@media (max-width:560px){.nav{padding-left:8px;padding-right:8px;column-gap:4px}.ng{gap:3px}.nav a{font-size:11.5px;padding:7px 6px}.nav a.main{font-size:13px;padding:8px 10px}.nav .h{display:none}main.sub,#p-gallery .gal{padding-top:96px}}
+@media (max-width:360px){.nav a{font-size:10.5px;padding:6px 4px}.nav a.main{font-size:12px;padding:7px 8px}}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+@view-transition{navigation:auto}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.rules li{gap:14px}.rules li::before{width:38px;height:38px}}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px}
+.rv{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body{animation:none}.rv{opacity:1;transform:none;transition:none}.pic img{transition:none}}
+@media (max-width:860px){main{padding:24px 14px}.block,.block:nth-child(even){flex-direction:column;justify-content:flex-start;gap:26px;min-height:0;padding:22px;border-radius:24px}.pic,.txt,.block[data-photo="off"] .txt{width:100%;flex:none}.txt{padding:0}}
+.seasons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:-8px 0 34px}
+.sbtn{font:600 16px Inter,sans-serif;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:11px 28px;box-shadow:none;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.sbtn:hover{background:rgba(255,255,255,.12);box-shadow:0 0 16px rgba(255,255,255,.25)}
+.sbtn.on{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.45);text-shadow:none}
+.sbtn:active{transform:scale(.96)}
+/* ===== v2: новые стили ===== */
+.hero>div{z-index:3}
+.hero-top{display:flex;flex-direction:column;align-items:center}
+.hero h1{position:relative;display:inline-block;isolation:isolate;font-size:clamp(52px,12.5vw,190px);font-weight:700;letter-spacing:.07em;line-height:1.02;margin:0 0 14px;color:#fff;cursor:default;
+text-shadow:0 0 4px #fff,0 0 14px rgba(255,255,255,.95),0 0 34px rgba(255,255,255,.6),0 6px 30px rgba(0,0,0,.75),0 0 80px rgba(0,0,0,.6)}
+.hero h1::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:#fff;filter:blur(14px);text-shadow:none;animation:pulse 3.4s ease-in-out infinite}
+.hero h1::after{content:attr(data-t);position:absolute;left:0;top:0;color:transparent;text-shadow:none;background:linear-gradient(105deg,transparent 43%,#fff 50%,transparent 57%) no-repeat;background-size:300% 100%;background-position:20% 0;-webkit-background-clip:text;background-clip:text;animation:shine 5.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.015)}}
+@keyframes shine{0%,52%{background-position:20% 0}86%,100%{background-position:80% 0}}
+.hero h1.pop{animation:popt .35s ease}
+@keyframes popt{50%{transform:scale(1.04)}}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 30%,rgba(0,0,0,.55),transparent 75%)}
+.hero-img{filter:brightness(.82);transform:scale(1.07);transition:transform .35s ease-out;will-change:transform}
+.hero p{font-size:clamp(17px,1.5vw,22px);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+/* меню */
+.nav a{font-size:clamp(15px,1.12vw,19px);color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55)}
+.nav a.main{font-size:clamp(18px,1.5vw,24px);padding:12px 34px}
+main,.gal{position:relative;z-index:4}
+footer{position:relative;z-index:4}
+/* рендеры по бокам */
+.side{position:fixed;bottom:-12px;z-index:2;pointer-events:none;display:none;background-repeat:no-repeat;background-size:contain;filter:brightness(.6) saturate(.82);opacity:.9;animation:floaty 8s ease-in-out infinite alternate}
+.side.l{left:-1vw;background-position:left bottom;-webkit-mask-image:linear-gradient(to right,#000 62%,transparent 100%);mask-image:linear-gradient(to right,#000 62%,transparent 100%)}
+.side.r{right:-1vw;background-position:right bottom;-webkit-mask-image:linear-gradient(to left,#000 62%,transparent 100%);mask-image:linear-gradient(to left,#000 62%,transparent 100%)}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@media (min-width:1280px){.side{display:block}}
+.s-full{height:80vh}.s-close{height:60vh}
+/* на главной рендеры появляются только после первого экрана */
+#p-home .side{opacity:0;transition:opacity .8s ease}
+html.past #p-home .side{opacity:.9}
+/* Discord в углу */
+.dcorner{position:fixed;right:14px;bottom:14px;z-index:180;display:flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.28);color:#fff;font:600 12px Inter,sans-serif;text-decoration:none;text-shadow:none;opacity:.34;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+.dcorner svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dcorner:hover,.dcorner:focus-visible{opacity:1;background:#5865f2;border-color:#5865f2;transform:translateY(-2px)}
+@media (max-width:560px){.dcorner span{display:none}.dcorner{padding:10px}}
+/* лайтбокс */
+.lb img{transition:opacity .25s,transform .35s}
+.lb img.sw{opacity:0}
+.lb .ar{top:50%;margin-top:-26px;width:52px;height:52px;font-size:30px;line-height:1;padding:0 0 4px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.lb .ar:hover{background:#fff;color:#000}
+.lb .ar.p{left:18px;right:auto}.lb .ar.n{right:18px}
+.lbc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:600 15px Inter,sans-serif;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);padding:6px 18px;border-radius:999px;text-shadow:none}
+.lb.single .ar,.lb.single .lbc{display:none}
+@media (max-width:700px){.lb .ar{width:42px;height:42px;font-size:24px;margin-top:-21px}.lb .ar.p{left:8px}.lb .ar.n{right:8px}}
+/* 3D-скин */
+.pcard{cursor:pointer}
+.pcard .tag3d{position:absolute;top:14px;right:16px;font:400 9px/1 "Press Start 2P",monospace;padding:6px 8px;border:1px solid rgba(255,255,255,.55);border-radius:8px;color:#fff;text-shadow:0 0 8px #fff;opacity:.75;transition:opacity .3s,background .3s,color .3s}
+.pcard:hover .tag3d{opacity:1;background:#fff;color:#000;text-shadow:none}
+.sv{position:fixed;inset:0;z-index:310;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sv.open{opacity:1;visibility:visible}
+.svbox{position:relative;width:min(520px,94vw);height:min(86vh,720px);border:1px solid rgba(255,255,255,.7);border-radius:28px;background:radial-gradient(ellipse at 50% 40%,#171717,#000 72%);box-shadow:0 0 20px rgba(255,255,255,.3),0 0 70px rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;padding:22px 18px 18px;gap:12px;overflow:hidden}
+.svbox .svx{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;padding:0;font-size:18px;z-index:3}
+.svn{font:400 15px/1.3 "Press Start 2P",monospace;color:#fff;text-shadow:0 0 5px #fff,0 0 16px rgba(255,255,255,.8);margin:6px 50px 0;text-align:center;word-break:break-all}
+.svc{position:relative;flex:1;width:100%;min-height:0}
+.svc canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.svc canvas:active{cursor:grabbing}
+.svh{font-size:14px;color:var(--muted);text-shadow:none}
+.svfb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;color:var(--muted);text-shadow:none}
+.svfb img{width:55%;image-rendering:pixelated}
+.svc.fb .svfb{display:flex}
+/* достижения */
+.ach-top{max-width:900px;margin:-10px auto 34px;text-align:center}
+.ach-bar{height:14px;border:1px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden;background:#050505;box-shadow:0 0 14px rgba(255,255,255,.18)}
+.ach-bar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 14px #fff;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.ach-cnt{margin-top:12px;font-size:18px;color:#ddd}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);max-width:1300px;margin:0 auto}
+.acard{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.aico{flex:none;width:62px;height:62px;border-radius:14px;border:2px solid #555;background:#111;display:flex;align-items:center;justify-content:center;font-size:30px;filter:grayscale(1) brightness(.6)}
+.atx{min-width:0}.atx h4{margin:0 0 4px;font-size:18px;font-weight:600}.atx p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.acard.on{border-color:rgba(255,255,255,.75);box-shadow:0 0 18px rgba(255,255,255,.2)}
+.acard.on .aico{filter:none;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.45)}
+.acard.on .atx p{color:#e6e6e6}
+.acard.off .atx h4{color:#9a9a9a}
+.areset{display:block;margin:34px auto 0;background:transparent;color:#777;border:0;box-shadow:none;font-size:13px;padding:8px}
+.areset:hover{color:#fff}
+.toasts{position:fixed;top:86px;right:18px;z-index:350;pointer-events:none}
+.toast{display:flex;gap:14px;align-items:center;min-width:300px;max-width:380px;background:#000;border:2px solid #fff;border-radius:6px;padding:12px 18px 12px 12px;box-shadow:0 0 20px rgba(255,255,255,.4);transform:translateX(120%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);text-shadow:none}
+.toast.in{transform:none}
+.toast .aico{filter:none;border-color:#fff;width:52px;height:52px;font-size:26px;border-radius:8px}
+.toast small{display:block;font:400 9px/1.4 "Press Start 2P",monospace;color:#fff;text-shadow:0 0 8px #fff;margin-bottom:6px}
+.toast b{font-size:17px;font-weight:600}
+@media (max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.agrid{grid-template-columns:1fr}.toasts{top:auto;bottom:74px;right:10px;left:10px}.toast{min-width:0;max-width:none}}
+/* wiki */
+.wtools{max-width:1300px;margin:-8px auto 30px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.wq{width:min(620px,100%);font:500 18px Inter,sans-serif;color:#fff;background:#050505;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 24px;outline:none;box-shadow:0 0 14px rgba(255,255,255,.14);text-shadow:none}
+.wq:focus{border-color:#fff;box-shadow:0 0 22px rgba(255,255,255,.35)}
+.wq::placeholder{color:#888}
+.wcats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);max-width:1300px;margin:0 auto}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.wcard:hover{border-color:#777;transform:translateY(-4px);box-shadow:0 0 22px rgba(255,255,255,.12)}
+.wpic{aspect-ratio:16/9;background:#0e0e0e;overflow:hidden}.wpic img{width:100%;height:100%;object-fit:cover;display:block}
+.wpic.contain img{object-fit:contain;background:#111}
+.wb{padding:20px 22px 24px}
+.wtag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 12px;margin-bottom:12px;color:#ddd;text-shadow:none}
+.wb h3{margin:0 0 8px;font-size:22px;font-weight:600;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.wb p{margin:0;font-size:16.5px;line-height:1.65;color:#ddd}
+.wempty{text-align:center;color:var(--muted);padding:40px 0;font-size:18px}
+.wnote{max-width:1300px;margin:34px auto 0;text-align:center;color:var(--muted);font-size:15px}
+@media (max-width:1100px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.wgrid{grid-template-columns:1fr}}
+/* телефон: меню в два ряда */
+@media (max-width:760px){
+.nav{grid-template-columns:repeat(12,1fr);column-gap:5px;row-gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px}
+.ng{display:contents}
+.ng.l a{grid-column:span 3}.ng.r a{grid-column:span 4}
+.nav a{font-size:13px;padding:8px 1px;text-align:center}
+.nav a.main{grid-column:1/-1;order:-1;font-size:17px;padding:9px 10px;justify-self:center;width:64%}
+main.sub,#p-gallery .gal{padding-top:152px}
+.hero{padding-top:176px}
+}
+@media (max-width:360px){.nav a{font-size:11.5px}}
+
+/* wiki-справочник */
+.wk{display:grid;grid-template-columns:270px minmax(0,1fr) 230px;gap:28px;max-width:1560px;margin:0 auto;align-items:start}
+.wk-side{position:sticky;top:104px;max-height:calc(100vh - 124px);overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.wk-side .wq{width:100%;font-size:15px;padding:11px 18px;margin-bottom:16px}
+.wk-menu{display:none;width:100%;margin-bottom:14px}
+.wk-home,.wk-gi{display:block;color:#cfcfcf;text-decoration:none;font-size:15px;line-height:1.35;padding:9px 12px;border-radius:10px;text-shadow:none;transition:background .2s,color .2s}
+.wk-home{font-weight:600;margin-bottom:6px}
+.wk-home:hover,.wk-gi:hover{background:rgba(255,255,255,.08);color:#fff}
+.wk-home.on,.wk-gi.on{background:#fff;color:#000}
+.wk-gh{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:#fff;box-shadow:none;border:0;border-radius:10px;padding:12px 12px 8px;font:700 16px Inter,sans-serif;text-align:left;text-shadow:0 0 10px rgba(255,255,255,.45)}
+.wk-gh i{width:8px;height:8px;border-right:2px solid #aaa;border-bottom:2px solid #aaa;transform:rotate(45deg);transition:transform .25s;margin-right:4px}
+.wk-grp.open .wk-gh i{transform:rotate(-135deg)}
+.wk-gl{display:none;padding-left:6px}.wk-grp.open .wk-gl{display:block}
+.wk-none{color:var(--muted);padding:10px 12px;font-size:15px}
+.wk-main{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,44px);min-height:60vh}
+.wk-main h1{font-size:clamp(30px,3vw,42px);line-height:1.15;margin:0 0 14px;text-shadow:0 0 16px rgba(255,255,255,.55)}
+.wk-main h2{font-size:clamp(22px,2vw,28px);margin:30px 0 12px;scroll-margin-top:110px;text-shadow:0 0 12px rgba(255,255,255,.4)}
+.wk-main p{margin:0 0 14px;font-size:clamp(17px,1.25vw,19px);line-height:1.75;color:#ececec}
+.wk-lead{color:#bdbdbd!important}
+.wk-list{margin:0 0 8px;padding-left:24px}.wk-list li{margin:10px 0;font-size:clamp(17px,1.25vw,19px);line-height:1.6;color:#ececec}
+.wk-main a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px;transition:text-decoration-color .2s,text-shadow .2s}
+.wk-main a:hover{text-decoration-color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8)}
+.wk-crumb{font-size:14px;color:var(--muted);margin-bottom:12px}
+.wk-pic{margin:6px 0 22px;border:1px solid #333;border-radius:16px;overflow:hidden;background:#0e0e0e;max-height:420px}
+.wk-pic img{display:block;width:100%;max-height:420px;object-fit:cover}.wk-pic.contain img{object-fit:contain;background:#111}
+.wk-toc{position:sticky;top:104px;font-size:14px}
+.wk-toc-h{display:flex;align-items:center;gap:10px;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;text-shadow:0 0 10px rgba(255,255,255,.5)}
+.wk-toc-h::before{content:"";width:16px;height:10px;border-top:2px solid #fff;border-bottom:2px solid #fff;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat}
+.wk-toc a{display:block;color:#a8a8a8;text-decoration:none;padding:7px 4px 7px 12px;border-left:1px solid #2a2a2a;line-height:1.4;text-shadow:none;transition:color .2s,border-color .2s}
+.wk-toc a:hover{color:#fff;border-left-color:#fff}
+@media (max-width:1180px){.wk{grid-template-columns:240px minmax(0,1fr)}.wk-toc{display:none}}
+@media (max-width:860px){.wk{grid-template-columns:1fr}.wk-menu{display:block}.wk-side{position:static;max-height:none;display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:6px}.wk-side.show{display:block}}
+
+.wk-tbl{margin:6px 0 18px;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden;background:#0e0e0e}
+.wk-tbl table{width:100%;border-collapse:collapse;font-size:clamp(15px,1.1vw,17px);line-height:1.55}
+.wk-tbl th{text-align:left;background:#161616;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;text-shadow:0 0 10px rgba(255,255,255,.4)}
+.wk-tbl td{padding:12px 16px;border-top:1px solid #222;color:#ddd;vertical-align:top}
+.wk-tbl td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.wk-tbl.mono td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;white-space:normal;word-break:break-word}
+.wk-tbl tr:hover td{background:rgba(255,255,255,.03)}
+@media (max-width:700px){.wk-tbl thead{display:none}.wk-tbl tr{display:block;border-top:1px solid #2a2a2a;padding:8px 0}.wk-tbl tr:first-child{border-top:0}.wk-tbl td{display:block;border:0;padding:5px 14px;white-space:normal!important}.wk-tbl td:not(:first-child)::before{content:attr(data-l);display:block;font:700 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#8a8a8a;margin-bottom:2px}.wk-tbl td:first-child{font-size:17px}}
+</style>
+<style>[hidden]{display:none!important}
+/* ссылка на пункт правил */
+.rule{position:relative;scroll-margin-top:110px}
+.rlink{flex:none;margin-left:auto;align-self:flex-start;width:36px;height:36px;padding:0;border-radius:10px;background:transparent;border:1px solid #333;box-shadow:none;color:#bbb;display:grid;place-items:center;opacity:.55;transition:opacity .2s,border-color .2s,color .2s}
+.rlink svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule:hover .rlink,.rlink:focus-visible{opacity:1}
+.rlink:hover{border-color:#fff;color:#fff}
+.rlink.ok{border-color:#5cff7a;color:#5cff7a;opacity:1}
+.rule.hl{border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 34px rgba(255,255,255,.35);animation:rhl 2.4s ease}
+@keyframes rhl{0%,30%{background:#1d1d1d}100%{background:var(--surface)}}
+@media (max-width:560px){.rlink{position:absolute;top:12px;right:12px}}
+/* статус сервера */
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 18px;font-size:16px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.status i{width:10px;height:10px;border-radius:50%;background:#ffcc33;box-shadow:0 0 10px #ffcc33;animation:stp 1.6s ease-in-out infinite}
+.status.open i{background:#5cff7a;box-shadow:0 0 10px #5cff7a}
+@keyframes stp{50%{opacity:.35}}
+/* факт дня */
+.fact{max-width:1000px;margin:0 auto 60px;padding:clamp(20px,3vw,40px);border:1px solid var(--line);border-radius:28px;background:var(--surface);display:flex;gap:clamp(16px,2.4vw,32px);align-items:flex-start}
+.fact .fi{flex:none;width:64px;height:64px;border-radius:18px;border:1px solid #fff;display:grid;place-items:center;font:400 20px "Press Start 2P",monospace;box-shadow:0 0 16px rgba(255,255,255,.35)}
+.fact small{display:block;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.fact h3{margin:0 0 8px;font-size:clamp(22px,2.2vw,30px)}
+.fact p{margin:0 0 14px;color:#e6e6e6}
+.fact a{color:#fff}
+@media (max-width:560px){.fact{flex-direction:column}}
+/* Wiki: главное, отметки, трекер */
+.wk-star{border:1px solid #333;border-radius:14px;padding:6px 0 8px;margin:0 0 14px;background:#070707}
+.wk-star .wk-gh{cursor:default}
+.wk-gi .st{color:#ffd24d;margin-right:6px;text-shadow:0 0 8px rgba(255,210,77,.6)}
+.wk-stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 10px;padding:0;list-style:none}
+.wk-stars a{display:block;height:100%;padding:14px 16px;border:1px solid #333;border-radius:14px;text-decoration:none;color:#fff;background:#0a0a0a;transition:border-color .2s,transform .2s}
+.wk-stars a:hover{border-color:#fff;transform:translateY(-2px)}
+.wk-stars b{display:block;font-size:16px}.wk-stars span{font-size:13px;color:var(--muted)}
+.bdg{display:inline-block;margin:0 0 0 6px;padding:2px 8px;border-radius:999px;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap;text-shadow:none}
+.bdg.ok{background:rgba(92,255,122,.14);color:#7dff95;border:1px solid rgba(92,255,122,.45)}
+.bdg.maybe{background:rgba(255,204,51,.12);color:#ffd45c;border:1px solid rgba(255,204,51,.45)}
+.bdg.no{background:rgba(255,255,255,.06);color:#aaa;border:1px solid #444}
+.bdg-leg{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:14px;color:var(--muted)}
+.bdg-leg .bdg{margin:0 6px 0 0}
+.eye-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.eye-bar{flex:1;min-width:160px;height:10px;border-radius:99px;background:#1c1c1c;overflow:hidden}
+.eye-bar i{display:block;height:100%;background:#c77dff;box-shadow:0 0 12px #c77dff;transition:width .4s}
+.eye-cnt{font-size:15px;color:#ddd}
+.eye-ck{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0 10px 0 0;vertical-align:middle;border:2px solid #666;border-radius:7px;background:#000;cursor:pointer;display:inline-grid;place-items:center;transition:border-color .2s,background .2s}
+.eye-ck:checked{background:#c77dff;border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.7)}
+.eye-ck:checked::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.wk-tbl tr.got td:first-child{color:#e0b3ff}
+.wk-help{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+/* 404 */
+.nf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:120px}
+.nf-img{width:min(340px,70vw);aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid #333;box-shadow:0 0 60px rgba(255,255,255,.12);margin-bottom:26px}
+.nf-t{margin:0;font:400 clamp(44px,8vw,84px)/1.1 "Press Start 2P",monospace;text-shadow:0 0 24px rgba(255,255,255,.6)}
+.nf-p{color:#cfcfcf;margin:18px 0 26px}
+</style>
+<script>
+/* НАСТРОЙКИ ФОТО: true — показать фото в блоке, false — убрать (тогда блок станет только с текстом).
+   Номер блока: 1 Что это?, 2 Общение, 3 Эмоции, 4 Механики, 5 Возможности, 6 Наша цель.
+   Чередование слева/справа считается по номеру блока и не зависит от того, есть ли фото. */
+var SHOW_PHOTO={1:true,2:true,3:true,4:true,5:true,6:true};
+/* "contain" — показать картинку целиком (для скриншотов чата), иначе обрезается по рамке */
+var FIT={3:"contain"};
+/* ДАННЫЕ СЕРВЕРА: заполни — и они появятся на сайте. Пустое поле = ничего не показывается. */
+var MC_VERSION="";   /* версия Minecraft, например "1.21.4" */
+var SERVER_IP="";    /* IP сервера */
+var DISCORD_URL="https://discord.gg/fsg4WAcWc";  /* ссылка-приглашение Discord */
+/* СТАТУС СЕРВЕРА на главной: "soon" — «Скоро откроется», "open" — «Сервер открыт», "" — не показывать */
+var SERVER_STATUS="soon";
+/* ГЛАВНОЕ В WIKI: статьи со звёздочкой (id статей из WIKI ниже) */
+var WIKI_STARS=["rules","cmds","tpa","endgate","eyes"];
+/* МЕХАНИКИ: каждая механика — карточка. title — название, text — описание (строка или список абзацев),
+   img — имя картинки из MECH_IMG (внизу файла) или адрес, fit — "contain" (картинка целиком) или "cover" (по рамке).
+   Чтобы добавить механику, допиши новый блок {...} в конец списка. */
+var MECHANICS=[
+{title:"Команда /tpa",text:"Теперь с помощью команды /tpa можно телепортироваться к другим игрокам! Для этого достаточно отправить запрос на телепортацию и дождаться, пока другой игрок его примет.",img:"tpa",fit:"contain"},
+{title:"Параглайдер",text:"Даже пока Энд ещё не открыт, вы можете покорять небеса! С помощью параглайдера можно летать по миру, исследовать новые места и наслаждаться полётами.",img:"glider",fit:"cover"},
+{title:"Сотни новых блюд",text:"В мире появилось огромное количество новых блюд и ингредиентов! Теперь готовка стала ещё интереснее — экспериментируйте с рецептами, открывайте новые блюда и разнообразьте свой рацион.",img:"food",fit:"contain"},
+{title:"Новая рыбалка",text:["Рыбалка стала намного интереснее! В игру добавлены новые морские существа, а ловить рыбу теперь можно не только в Верхнем мире, но и в Нижнем мире (Незере).","С рыбалки можно получить множество видов рыбы, а также сундуки с интересной добычей — вплоть до необычных головных уборов.","Кроме того, теперь можно прокачивать свою удочку, постепенно повышая шанс поймать действительно редкую и ценную рыбу!"],img:"fishing",fit:"contain"},
+{title:"Новые виды оружия",text:"На сервере появилось множество новых видов оружия, включая необычные и магические экземпляры! Исследуйте игровой мир, открывайте для себя новое снаряжение и находите оружие, которое поможет вам в приключениях и сражениях."},
+{title:"Таинственные бочки и таинственный песок",img:"barrels",fit:"cover",text:"На морских берегах можно найти загадочные места с необычным песком. Чтобы раскрыть их секреты, вам понадобится кисть. Используйте её, чтобы исследовать таинственный песок и обнаружить спрятанные бочки с наградами! Внутри вас могут ждать интересные и ценные предметы. Никогда не знаешь, что именно скрывается под песком!"}
+];
+/* СТАРЫЕ КАРТОЧКИ ИГРОКОВ (на сайте больше не показываются, их заменили профили). Каждая карточка = {nick:"Ник", img:"имя из PLAYER_IMG внизу файла", ar:"ширина/высота головы", quote:"личная фраза", small:true (по желанию — мелкий шрифт для длинной фразы)}.
+   Чтобы добавить игрока, допиши новый блок {...} в конец списка и картинку головы в PLAYER_IMG. */
+var PLAYERS=[
+{"nick": "inzeychik", "img": "p1", "ar": "460/435", "skin": "assets/skins/inzeychik.png", "quote": "Нету зверя сильнее птички, старый бог сломал яички"},
+{"nick": "Falling_eye", "img": "p2", "ar": "460/460", "skin": "assets/skins/Falling_eye.png", "quote": "сунь хуй чяй выпей"},
+{"nick": "xomyachok12312", "img": "p3", "ar": "460/410", "skin": "assets/skins/xomyachok12312.png", "quote": "доброта"},
+{"nick": "kroshidse", "img": "p4", "ar": "460/435", "skin": "assets/skins/kroshidse.png", "quote": "Надайте ваші документи для встановлення особи"},
+{"nick": "s1ns2", "img": "p5", "ar": "460/435", "skin": "assets/skins/s1ns2.png", "quote": "Отпустить — не значит забыть или перестать любить. Это значит принять, что некоторые вещи должны остаться в прошлом, чтобы у будущего появился шанс начаться.", "small": true}
+];
+var RULES=[
+{num:"0",title:"Основные положения",items:[
+{n:"0.0",title:"Обход и злоупотребление правилами",text:"Строго запрещено трактовать правила в свою пользу для получения выгоды или обхода ограничений. Текст правил не может быть использован против логики и здравого смысла проекта. Окончательное решение и толкование спорных моментов остаются за администрацией."},
+{n:"0.1",text:"Заходя на сервер вы автоматически соглашаетесь с правилами сервера."},
+{n:"0.2",text:"Незнание правил не освобождает вас от ответственности."},
+{n:"0.3",text:"Решение администрации выше правил."},
+{n:"0.4",text:"Могут быть исключения."},
+{n:"0.5",title:"Баги и ошибки",text:"Использование багов и уязвимостей Discord-бота строго запрещено. Если вы обнаружили ошибку, незамедлительно сообщите о ней в поддержку — это поможет нам сделать сервер лучше!"}]},
+{num:"1",title:"Общение и поведение",items:[
+{n:"1.1",title:"Оскорбления и токсичность",text:"Запрещены любые оскорбления, травля, дискриминация и унижение чести участников"},
+{n:"1.2",text:"Конфликты в лс.",punish:"Мут на 5 часов"},
+{n:"1.3",title:"Спам и флуд",text:"Не отправляйте бессмысленные сообщения, многократный пинг участников, повторяющиеся фразы или длинный текст, состоящий только из ЗАГЛАВНЫХ БУКВ (капс)"},
+{n:"1.4",title:"Нелегальный или запрещённый контент",text:"Категорически запрещены любые материалы, нарушающие правила Discord:",list:["шокирующий, порнографический, жестокий или экстремистский контент;","призывы к насилию, дискриминации, травле или саморазрушению."]}]},
+{num:"2",title:"Гриферство",items:[
+{n:"2.1",text:"Воровство, то есть забирание вещей у человека без его разрешения.",punish:"Красный варн при условии если вернут ресурсы(в случае отказа БАН)"},
+{n:"2.2",text:"Разрушение чужих построек без разрешения.",punish:"БАН"},
+{n:"2.3",text:"Убийство животных без разрешения.",punish:"Варн"},
+{n:"2.4",text:"Убийство соклана без разрешения.",punish:"Варн"},
+{n:"2.5",text:"Намеренные провокации для нарушения правил.",punish:"ВарН"}]},
+{num:"3",title:"Запрещённые модификации",items:[
+{n:"3.1",text:["На сервере запрещено использовать любые модификации и программы, которые дают преимущество над другими игроками или нарушают честный игровой процесс.","Запрещены:"],list:["Любые читы (X-Ray, KillAura, Fly, Speed, Reach, AutoClicker и другие).","Моды на поиск руд, сундуков, данжей и других структур.","Макросы и программы, автоматически выполняющие действия за игрока.","Модификации, изменяющие игровой процесс и дающие нечестное преимущество.","Любое стороннее ПО, которое нарушает правила сервера."]}]}
+];
+/* Виды варнов (показывается отдельным блоком в конце страницы правил) */
+var WARNS={title:"Виды варнов",items:[
+{icon:"🟢",text:"обычное предупреждение за маленькое хулиганство"},
+{icon:"🟡",text:"более серьёзное предупреждение за плохое поведение"},
+{icon:"🔴",text:"серьёзное предупреждение за нарушение правил"}],
+notes:["За 3 жёлтых Варна даётся 1 красный варн","За 3 красных варны даётся бан"]};
+/* WIKI: разделы (groups) → статьи (items). У статьи: id, t (название), d (короткое описание для списка), img/fit (картинка из MECH_IMG),
+   sections:[{h:"Заголовок раздела",p:["абзац","абзац"]}]. link:"#rules" — вместо статьи ссылка на страницу сайта.
+   Чтобы добавить статью, допиши блок {...} в items нужного раздела. */
+var WIKI={title:"Добро пожаловать на Burmalda!",intro:"Здесь ты найдёшь руководства по механикам и особенностям сервера.",groups:[
+{id:"start",t:"Для новичков",items:[
+{id:"rules",t:"Правила сервера",d:"обязательно к прочтению",link:"#rules"},
+{id:"tpa",t:"Команда /tpa",d:"телепортация к другим игрокам",img:"tpa",fit:"contain",sections:[
+{h:"Как пользоваться",p:["Команда /tpa позволяет телепортироваться к другим игрокам.","Для этого достаточно отправить запрос на телепортацию и дождаться, пока другой игрок его примет."]}]},
+{id:"cmds",t:"Полезные команды",d:"личные сообщения и скин на пиратке",sections:[
+{h:"Команды",p:["Две команды, которые пригодятся на сервере."],table:{head:["Команда","Что делает"],mono:true,rows:[
+["/msg @игрок","Написать личное сообщение игроку."],
+["/skin set web slim|wide ссылка","Поставить скин, если у вас пиратка. slim или wide — тип модели, ссылка — адрес картинки скина."]]}}]}]},
+{id:"mech",t:"Механики",items:[
+{id:"chests",t:"Сундуки и лут",d:"у каждого игрока свой лут",sections:[
+{h:"Личный лут",p:["У каждого игрока в мире свой лут.","Это значит, что один и тот же сундук может найти и открыть каждый игрок, и каждый получит своё."]}]},
+{id:"glider",t:"Параглайдер",d:"полёты по миру ещё до открытия Энда",img:"glider",sections:[
+{h:"Полёты",p:["Даже пока Энд ещё не открыт, вы можете покорять небеса!","С помощью параглайдера можно летать по миру, исследовать новые места и наслаждаться полётами."]}]},
+{id:"elytra",t:"Элитры",d:"выбиваются со специального ключика",sections:[
+{h:"Как получить",p:["Элитры выбиваются со специального ключика."]},
+{h:"Новые элитры",p:["На сервере появились новые элитры."]}]},
+{id:"food",t:"Еда",d:"разная еда с разной сытостью",img:"food",sections:[
+{h:"Готовка",p:["В мире появилось огромное количество новых блюд и ингредиентов.","Теперь готовка стала ещё интереснее: экспериментируйте с рецептами, открывайте новые блюда и разнообразьте свой рацион."]},
+{h:"Сытость",p:["На сервере есть много видов еды, и у каждого своя сытость: одна насыщает слабо, другая сильно."]},
+{h:"Из Энда",p:["Из Энда можно получить драконью еду."]}]},
+{id:"weapons",t:"Новое оружие",d:"множество разных видов, в том числе магические",sections:[
+{h:"Оружие",p:["На сервере появилось множество новых видов оружия, включая необычные и магические экземпляры.","Исследуйте игровой мир, открывайте для себя новое снаряжение и находите оружие, которое поможет вам в приключениях и сражениях."]}]},
+{id:"backpacks",t:"Рюкзаки и пластинки",d:"пластинки можно носить с собой и слушать",sections:[
+{h:"Рюкзаки",p:["На сервере появились рюкзаки."]},
+{h:"Пластинки",p:["Появились новые пластинки.","Их можно носить в рюкзаке и слушать, не доставая из него."]}]}]},
+{id:"end",t:"Энд",items:[
+{id:"endgate",t:"Как попасть в Энд",d:"нужно найти 12 разных очей",sections:[
+{h:"Что нужно",p:["Чтобы попасть в Энд, нужно найти 12 разных очей Эндера.","Все очи и места, где их можно найти, собраны в статье «Очи Эндера»."]}]},
+{id:"eyes",t:"Очи Эндера",d:"все очи, их описания и где найти",sections:[
+{h:"Список очей",p:["Ниже собраны очи, описание из игры и места, где их можно найти. Если в графе «Где найти» написано «предположительно», значит точно это пока не проверено."],table:{head:["Око","Описание из игры","Где найти"],rows:[
+["Чёрное Око","Пираты говорят, что это око дало возможность увидеть легендарную Чёрную Жемчужину.","В кладах"],
+["Ледяное Око","Один из последних артефактов, оставленных ледологами перед тем, как они внезапно исчезли из мира.","В игле"],
+["Повреждённое Око","Око жадного короля, померкшее в одиночестве. Легенда гласит, что оно принесёт бесконечное богатство своему владельцу.","Пока неизвестно"],
+["Потерянное Око","Поговаривают, что оно было выковано первыми кузнецами времени.","В деревнях (предположительно)"],
+["Зловещее Око","Священный талисман, защищающий своего владельца от неудач.","Пока неизвестно"],
+["Проклятое Око","Могущественный, но разрушительный артефакт. Пиглины поклялись защищать его ценой своей жизни.","В крепости пингвинов"],
+["Око Ада","Оно было потеряно демоном в битве между Адом и Раем.","В крепости"],
+["Око Изгоя","Считается, что это око дало нашим предкам знания о редстоуне.","Пока неизвестно"],
+["Старинное Око","Легенды гласят, что это око когда-то принадлежало одному из великих песчаных червей.","В пустынном храме (предположительно)"],
+["Око Ведьмы","Считается, что это око видело древние рецепты зельеварения, затерянные во времени.","Выпадает с ведьмы"],
+["Магическое Око","Без этого ока у Вызывателя нет силы!","С Вызывателя (предположительно)"],
+["Око Стража","Оно видело, как многие воины утонули в морских глубинах.","Выбивается со стража"],
+["Экзотическое Око","Те, кто последовал за этими очами, больше никто не видел. Ходят слухи, что они нашли великий город Атлантиды... или сбились с пути, пытаясь.","Пока неизвестно"],
+["Око Искусителя","Стало свидетелем разрушения. Может быть, оно также стало свидетелем исчезновения ваших вещей.","Пока неизвестно"],
+["Загадочное Око","Текст зашифрован и не поддаётся прочтению.","Пока неизвестно"],
+["Око Нежити","Воспоминание о прошлых жизнях тех, кто живёт в смерти.","Пока неизвестно"]]}}]}]},
+{id:"fish",t:"Рыбалка",items:[
+{id:"rod",t:"Удочка и прокачка",d:"шанс поймать редкую рыбу",img:"fishing",sections:[
+{h:"Прокачка удочки",p:["Удочку можно прокачивать, постепенно повышая шанс поймать действительно редкую и ценную рыбу."]},
+{h:"Улов",p:["На сервере больше 100 видов рыбы. Они водятся в обычном мире, в Незере и в Энде."]}]},
+{id:"sea",t:"Морские существа",d:"рыбалка в Верхнем мире, Незере и Энде",sections:[
+{h:"Новые существа",p:["В игру добавлены новые морские существа."]},
+{h:"Где ловить",p:["Ловить рыбу теперь можно не только в Верхнем мире, но и в Незере и в Энде."]}]},
+{id:"fishchests",t:"Сундуки с добычей",d:"награды с рыбалки",sections:[
+{h:"Добыча",p:["С рыбалки можно получить сундуки с интересной добычей — вплоть до необычных головных уборов."]}]}]},
+{id:"explore",t:"Исследование",items:[
+{id:"sand",t:"Таинственный песок",d:"загадочные места на берегах",img:"barrels",sections:[
+{h:"Где найти",p:["На морских берегах можно найти загадочные места с необычным песком."]},
+{h:"Как исследовать",p:["Чтобы раскрыть секреты таинственного песка, вам понадобится кисть."]}]},
+{id:"brush",t:"Кисть",d:"инструмент для исследования песка",img:"barrels",sections:[
+{h:"Для чего нужна",p:["Кисть нужна, чтобы исследовать таинственный песок и обнаружить спрятанные бочки с наградами.","С помощью кисти в таинственном песке можно найти разный лут."]}]},
+{id:"barrels",t:"Таинственные бочки",d:"награды под песком",img:"barrels",sections:[
+{h:"Награды",p:["Под таинственным песком прячутся бочки с наградами.","Внутри вас могут ждать интересные и ценные предметы. Никогда не знаешь, что именно скрывается под песком!"]}]},
+{id:"warden",t:"Варден",d:"новое измерение, броня и инструменты",sections:[
+{h:"Измерение",p:["На сервере появилось новое измерение Вардена."]},
+{h:"Снаряжение",p:["Есть броня и инструменты Вардена."]}]}]},
+{id:"items",t:"Предметы и мир",items:[
+{id:"trees",t:"Виды деревьев",d:"новые деревья в мире",sections:[{h:"Деревья",p:["В мире появились новые виды деревьев."]}]},
+{id:"books",t:"Книги",d:"новые книги",sections:[{h:"Книги",p:["На сервере появились новые книги."]}]},
+{id:"hats",t:"Шапочки",d:"необычные головные уборы",sections:[{h:"Шапочки",p:["На сервере есть новые шапочки. Некоторые из них можно получить с рыбалки."]}]},
+{id:"wine",t:"Вино",d:"новый напиток",sections:[{h:"Вино",p:["На сервере появилось вино."]}]},
+{id:"mobs",t:"Новые боссы и мобы",d:"новые существа и боссы",sections:[{h:"Боссы и мобы",p:["В мире появились новые боссы и мобы."]}]}]},
+{id:"about",t:"О Wiki",items:[
+{id:"help",t:"Помоги Wiki",d:"как дополнить статьи",help:true,sections:[
+{h:"Чего не хватает",p:["Wiki пишут сами игроки. Если знаешь то, чего здесь нет, или заметил ошибку, напиши об этом в Discord сервера Burmalda.","Особенно нужны места, где найти очи Эндера. Ниже собраны очи, про которые пока ничего неизвестно или есть только догадки."]},
+{h:"Как написать",p:["Укажи название статьи или ока, что нужно добавить или исправить, и по возможности приложи скриншот. Так информацию проще проверить."]}]}]}
+]};
+/* ДОСТИЖЕНИЯ: secret:true — скрыто до получения (real — настоящее название и описание). */
+var ACH=[
+{id:"welcome",icon:"👋",t:"Добро пожаловать",d:"Зайти на сайт Burmalda"},
+{id:"explorer",icon:"🧭",t:"Исследователь",d:"Посетить все страницы сайта"},
+{id:"rules",icon:"📜",t:"Читатель правил",d:"Долистать правила до самого конца"},
+{id:"mechs",icon:"⚙️",t:"Знаток механик",d:"Долистать страницу механик до конца"},
+{id:"photo",icon:"📷",t:"Фотограф",d:"Посмотреть 10 разных фото в галерее"},
+{id:"player",icon:"🧍",t:"Знакомство",d:"Открыть 3D-модель игрока"},
+{id:"wiki",icon:"🔎",t:"Любознательный",d:"Воспользоваться поиском в Wiki"},
+{id:"discord",icon:"💬",t:"Один из нас",d:"Нажать на кнопку Discord"},
+{id:"logo",icon:"💀",secret:true,t:"Череп-стражник",d:"Нажать на название BURMALDA пять раз подряд"},
+{id:"night",icon:"🌙",secret:true,t:"Ночная сова",d:"Зайти на сайт глубокой ночью (с 00:00 до 05:00)"},
+{id:"konami",icon:"🕹️",secret:true,t:"Старая школа",d:"Ввести легендарный код: ↑ ↑ ↓ ↓ ← → ← → B A"},
+{id:"all",icon:"🏆",t:"Легенда Burmalda",d:"Получить все остальные достижения"}
+];
+</script>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="ng l"><a href="#rules" data-p="rules">Правила</a><a href="#mechanics" data-p="mechanics">Механики</a><a href="#wiki" data-p="wiki">Wiki</a><a href="#feed" data-p="feed">Лента</a></div><a href="#home" data-p="home" class="main">Главная</a><div class="ng r"><a href="#gallery" data-p="gallery">Галерея</a><a href="#profiles" data-p="profiles">Профили</a><a href="#achievements" data-p="achievements">Достижения</a></div></nav>
+<div class="page active" id="p-home">
+
+<header class="hero">
+<img class="hero-img" id="heroimg" alt="Burmalda">
+<div class="hero-top"><h1 data-t="BURMALDA">BURMALDA</h1><p>Сервер в стиле Vanilla+ для тех, кто любит настоящий Minecraft — но чуточку интереснее.</p></div>
+<div class="hero-bot">
+<div class="status" id="status" hidden><i></i><span></span></div>
+<div class="chip" id="ver" hidden></div>
+<div class="ip" id="ipbox" hidden><code id="ip"></code><button id="copy">Скопировать IP</button></div>
+<div class="row"><a class="btn discord" id="dc" href="#" target="_blank" rel="noopener">Присоединиться к Discord</a></div>
+<div class="hint">↓ листай вниз ↓</div>
+</div>
+</header>
+<main>
+<section class="block rv" data-n="1"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">01</div><h2>Что это?</h2><p>Burmalda — это сервер в стиле Vanilla+, где можно весело провести время с друзьями, познакомиться с новыми людьми и просто насладиться игрой. Мы постарались сделать обычное выживание намного интереснее, не потеряв при этом атмосферу ванильного Minecraft.</p></div></section>
+<section class="block rv" data-n="2"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">02</div><h2>Общение</h2><p>У нас все люди адекватные (почти)! Мы рады каждому, поэтому не стесняйся искать новых друзей, общаться и вместе начинать свою историю на сервере!</p></div></section>
+<section class="block rv" data-n="3"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">03</div><h2>Эмоции</h2><p>Во время игры на сервере ты получишь уйму эмоций — от смеха до страха</p></div></section>
+<section class="block rv" data-n="4"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">04</div><h2>Механики</h2><p>Откройте для себя новые возможности Minecraft! На Burmalda вас ждут уникальные механики, интересные дополнения и множество новых способов взаимодействия с игровым миром.</p></div></section>
+<section class="block rv" data-n="5"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">05</div><h2>Возможности</h2><p>Здесь можно строить большие проекты, путешествовать, сражаться с мобами, развиваться вместе с другими игроками или играть в одиночку. Каждый найдёт себе занятие по душе.</p></div></section>
+<section class="block rv" data-n="6"><div class="pic"><img alt="Скриншот сервера Burmalda"></div><div class="txt"><div class="num">06</div><h2>Наша цель</h2><p>Главная цель Burmalda — подарить игрокам новые эмоции и сделать выживание интересным. Заходите, играйте, развивайтесь и станьте частью нашего сообщества!</p></div></section>
+<section class="fact rv" id="fact" hidden><div class="fi">?</div><div><small>Факт дня из Wiki</small><h3></h3><p></p><a href="#wiki">Читать в Wiki →</a></div></section>
+</main>
+</div>
+<div class="page" id="p-profiles"><div class="pf pf-page dark"><div class="pf-wrap"><h1 class="pf-h1">Профили</h1><p class="pf-sub">Профили игроков сервера Burmalda</p><input class="pf-search" id="pl-q" type="search" placeholder="Поиск по нику" autocomplete="off" aria-label="Поиск по нику"><div class="pf-rows" id="pl-rows"></div></div></div></div>
+<div class="page" id="p-u"><div class="pf pf-page pf-stage" id="u-page"><div id="u-box"></div></div></div>
+<div class="page" id="p-me"><div class="pf pf-page dark"><div class="pf-wrap" id="me-box"></div></div></div>
+<div class="page" id="p-feed"><div class="pf pf-page dark"><div class="pf-wrap" id="feed-box"></div></div></div>
+<div class="page" id="p-404"><main class="sub nf"><img class="nf-img" src="assets/img/skull-404.webp" alt="Череп Burmalda"><h1 class="nf-t">404</h1><p class="nf-p">Такой страницы нет. Возможно, её утащил эндермен.</p><a class="btn" href="#home">На главную</a></main></div>
+<div class="page" id="p-rules"><main class="sub"><section class="sec"><h2 class="sec-title">Правила сервера Burmalda</h2><div id="rules-box"></div><div id="rules-end"></div></section></main></div>
+<div class="page" id="p-gallery"><section class="gal sec"><h2 class="sec-title">Галерея</h2><div class="seasons" id="seasons"></div><div class="grid" id="grid"></div></section></div>
+<div class="page" id="p-mechanics"><main class="sub"><section class="sec"><h2 class="sec-title">Механики</h2><div id="mech-list"></div><div id="mech-end"></div></section></main></div>
+<div class="page" id="p-wiki"><main class="sub"><div class="wk"><button class="wk-menu" id="wk-menu" type="button">Разделы Wiki</button><aside class="wk-side" id="wk-side"><input class="wq" id="wq" type="search" placeholder="Поиск по Wiki…" autocomplete="off" aria-label="Поиск по Wiki"><div id="wk-tree"></div></aside><article class="wk-main" id="wk-art"></article><nav class="wk-toc" id="wk-toc" aria-label="На этой странице"></nav></div></main></div>
+<div class="page" id="p-achievements"><main class="sub"><section class="sec"><h2 class="sec-title">Достижения</h2><div class="ach-top"><div class="ach-bar"><i id="ach-bar"></i></div><div class="ach-cnt" id="ach-cnt"></div></div><div class="agrid" id="ach-grid"></div><button class="areset" id="ach-reset" type="button">Сбросить прогресс</button></section></main></div>
+<a class="dcorner" id="dc2" href="#" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg><span>Discord</span></a>
+<div class="lb" id="lb"><button id="lbx" aria-label="Закрыть">✕</button><button class="ar p" id="lbp" aria-label="Назад">‹</button><img alt=""><button class="ar n" id="lbn" aria-label="Вперёд">›</button><div class="lbc" id="lbc"></div></div>
+<div class="sv" id="sv"><div class="svbox"><button class="svx" id="svx" aria-label="Закрыть">✕</button><div class="svn" id="svn"></div><div class="svc" id="svc"><div class="svfb"><img id="svfbimg" alt=""><span>3D недоступно на этом устройстве</span></div></div><div class="svh">Крути мышкой или пальцем</div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="snow"></canvas><div id="prog"></div><div class="cur" id="cd"></div><div class="cur" id="cr"></div>
+<footer>© Burmalda · Не является официальным продуктом Mojang</footer>
+<script src="assets/app/config.js"></script>
+<script src="assets/app/social.js"></script>
+<script>
+var HERO="assets/img/hero.webp";
+var MECH_IMG={tpa:"assets/img/mech_tpa.webp",glider:"assets/img/mech_glider.webp",food:"assets/img/mech_food.webp",fishing:"assets/img/mech_fishing.webp",barrels:"assets/img/mech_barrels.webp"};
+var PLAYER_IMG={p1:"assets/img/player_p1.png",p2:"assets/img/player_p2.png",p3:"assets/img/player_p3.png",p4:"assets/img/player_p4.png",p5:"assets/img/player_p5.png"};
+var GALLERY=[];for(var gi=1;gi<=64;gi++){GALLERY.push(("0"+gi).slice(-2))}
+var PHOTOS={1:"assets/img/block1.webp",2:"assets/img/block2.webp",3:"assets/img/block3.png",4:"assets/img/block4.webp",5:"assets/img/block5.webp",6:"assets/img/block6.webp"};
+var REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* хранилище прогресса (localStorage, если доступен) */
+function stGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function stSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var A=stGet('bm_ach',{}),VIS=stGet('bm_vis',{}),PH=stGet('bm_ph',{});
+document.querySelectorAll('.block').forEach(function(b){
+var n=b.dataset.n,pic=b.querySelector('.pic'),img=pic.querySelector('img');
+if(SHOW_PHOTO[n]&&PHOTOS[n]){img.src=PHOTOS[n];img.loading=n>1?'lazy':'eager';img.decoding='async';b.dataset.photo="on";
+if(FIT[n]==="contain"){pic.classList.add('contain');pic.style.setProperty('--bgimg','url('+PHOTOS[n]+')')}}
+else{b.dataset.photo="off"}});
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}
+else{rv.forEach(function(el){el.classList.add('in')})}
+document.getElementById('copy').onclick=function(){
+var t=document.getElementById('ip').textContent,b=this;
+function ok(){b.textContent='Скопировано!';setTimeout(function(){b.textContent='Скопировать IP'},1800)}
+try{navigator.clipboard.writeText(t).then(ok,ok)}catch(e){ok()}};
+document.getElementById('heroimg').src=HERO;
+if(MC_VERSION){var vv=document.getElementById('ver');vv.textContent='Версия Minecraft: '+MC_VERSION;vv.hidden=false}
+if(SERVER_IP){document.getElementById('ip').textContent=SERVER_IP;document.getElementById('ipbox').hidden=false}
+['dc','dc2'].forEach(function(id){var d=document.getElementById(id);if(DISCORD_URL){d.href=DISCORD_URL}else{d.onclick=function(e){e.preventDefault()}};d.addEventListener('click',function(){unlock('discord')})});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+var box=document.getElementById('rules-box');
+if(RULES.length){RULES.forEach(function(cat){var s=el('section','cat'),h=el('h3','cat-h');h.appendChild(el('span','cat-n',cat.num));h.appendChild(el('span','',cat.title));s.appendChild(h);
+cat.items.forEach(function(it){var r=el('div','rule'),b=el('div','rb');r.id='r-'+it.n;r.appendChild(el('div','rn',it.n));if(it.title)b.appendChild(el('h4','',it.title));
+[].concat(it.text||[]).forEach(function(t){b.appendChild(el('p','',t))});
+if(it.list){var ul=el('ul');it.list.forEach(function(x){ul.appendChild(el('li','',x))});b.appendChild(ul)}
+if(it.punish){var p=el('div','pun');p.appendChild(el('b','','Наказание'));p.appendChild(document.createTextNode(it.punish));b.appendChild(p)}
+r.appendChild(b);
+var lk=el('button','rlink');lk.type='button';lk.setAttribute('aria-label','Скопировать ссылку на пункт '+it.n);lk.title='Скопировать ссылку на пункт';
+lk.innerHTML='<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+lk.onclick=function(){var u=location.origin+location.pathname+'#rules/'+it.n;function ok(){lk.classList.add('ok');setTimeout(function(){lk.classList.remove('ok')},1500)}
+try{navigator.clipboard.writeText(u).then(ok,ok)}catch(e){ok()}history.replaceState(null,'','#rules/'+it.n);ruleHl(it.n)};
+r.appendChild(lk);s.appendChild(r)});box.appendChild(s)});
+var w=el('section','warn');w.appendChild(el('h3','cat-h',WARNS.title));WARNS.items.forEach(function(x){var d=el('div','warn-row');d.appendChild(el('i','',x.icon));d.appendChild(el('span','',x.text));w.appendChild(d)});
+WARNS.notes.forEach(function(t){w.appendChild(el('div','warn-note',t))});box.appendChild(w)}
+else{box.appendChild(el('p','soon','Текст правил скоро появится.'))}
+function ruleHl(n){var r=document.getElementById('r-'+n);if(!r)return;r.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});r.classList.remove('hl');void r.offsetWidth;r.classList.add('hl');setTimeout(function(){r.classList.remove('hl')},2600)}
+/* статус сервера */
+(function(){var s=document.getElementById('status');if(!SERVER_STATUS)return;s.querySelector('span').textContent=SERVER_STATUS==='open'?'Сервер открыт':'Скоро откроется';s.classList.toggle('open',SERVER_STATUS==='open');s.hidden=false})();
+/* факт дня: первый абзац случайной статьи Wiki, меняется раз в сутки */
+(function(){var L=[];WIKI.groups.forEach(function(g){g.items.forEach(function(it){if(it.link||it.help||!it.sections)return;var p=it.sections[0].p.join(' ');if(p.length>30)L.push([it,p])})});if(!L.length)return;
+var d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%L.length,f=L[k],box=document.getElementById('fact');
+box.querySelector('h3').textContent=f[0].t;box.querySelector('p').textContent=f[1];box.querySelector('a').href='#wiki/'+f[0].id;box.hidden=false})();
+/* СЕЗОНЫ ГАЛЕРЕИ: name — подпись кнопки, photos — номера фото сезона (файлы assets/gal/galNN.webp, превью assets/gal/t/galNN.webp). Фото 2 сезона допиши в его photos. */
+var SEASONS=[{name:"1 сезон",photos:GALLERY},{name:"2 сезон",photos:[]}];
+var gr=document.getElementById('grid'),sb=document.getElementById('seasons');
+function showSeason(i){
+gr.textContent='';var ph=SEASONS[i].photos;
+if(ph.length){ph.forEach(function(id){var b=document.createElement('button'),im=document.createElement('img');b.className='tile';b.type='button';b.dataset.full='assets/gal/gal'+id+'.webp';im.src='assets/gal/t/gal'+id+'.webp';im.loading='lazy';im.decoding='async';im.alt='Скриншот сервера Burmalda';b.appendChild(im);gr.appendChild(b)})}
+else{for(var k=0;k<6;k++){var d=document.createElement('div');d.className='tile empty';d.textContent='Фото скоро';gr.appendChild(d)}}
+[].forEach.call(sb.children,function(b,j){var on=j===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+SEASONS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='sbtn';b.textContent=s.name;b.onclick=function(){showSeason(i)};sb.appendChild(b)});
+if(SEASONS.length<2)sb.hidden=true;
+showSeason(0);
+/* ПРОСМОТР ФОТО: стрелки, свайп, счётчик */
+var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc'),LBL=[],LBI=0,tx0=null;
+function lbShow(i,instant){LBI=(i+LBL.length)%LBL.length;var src=LBL[LBI];
+if(instant){lbi.src=src}else{lbi.classList.add('sw');setTimeout(function(){lbi.src=src;lbi.classList.remove('sw')},140)}
+lbc.textContent=(LBI+1)+' / '+LBL.length;
+PH[src]=1;stSet('bm_ph',PH);if(Object.keys(PH).length>=10)unlock('photo');
+[1,-1].forEach(function(d){var n=new Image();n.src=LBL[(LBI+d+LBL.length)%LBL.length]})}
+function lbOpen(list,i){LBL=list;lb.classList.toggle('single',list.length<2);lb.classList.add('open');lbShow(i,true)}
+function lbClose(){lb.classList.remove('open')}
+document.addEventListener('click',function(e){var t=e.target.closest('.pic,.mpic,.tile:not(.empty)');if(!t)return;
+var scope=t.closest('#grid')?'#grid .tile:not(.empty)':t.closest('#p-home')?'#p-home .pic':'#mech-list .mpic:not(.empty)';
+var nodes=[].filter.call(document.querySelectorAll(scope),function(n){var im=n.querySelector('img');return im&&im.getAttribute('src')});
+var list=nodes.map(function(n){return n.dataset.full||n.querySelector('img').getAttribute('src')});
+var i=nodes.indexOf(t);if(i>-1)lbOpen(list,i)});
+lb.addEventListener('click',function(e){if(e.target===lb)lbClose()});
+document.getElementById('lbx').onclick=lbClose;
+document.getElementById('lbp').onclick=function(e){e.stopPropagation();lbShow(LBI-1)};
+document.getElementById('lbn').onclick=function(e){e.stopPropagation();lbShow(LBI+1)};
+lb.addEventListener('touchstart',function(e){tx0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx0==null||LBL.length<2)return;var dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>50)lbShow(LBI+(dx<0?1:-1))});
+
+var pg=document.getElementById('prog'),tk=false;
+function upd(){tk=false;var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')'}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+var D=document.getElementById('cd'),R=document.getElementById('cr'),mx=0,my=0,rx=0,ry=0,run=false;document.documentElement.classList.add('has-cursor');
+function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;R.style.transform='translate('+rx+'px,'+ry+'px)';if(Math.abs(mx-rx)>.1||Math.abs(my-ry)>.1){requestAnimationFrame(loop)}else{run=false}}
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;D.style.transform='translate('+mx+'px,'+my+'px)';D.style.opacity=R.style.opacity=1;if(!run){run=true;requestAnimationFrame(loop)}});
+document.addEventListener('mouseover',function(e){R.classList.toggle('big',!!e.target.closest('a,button,.pic,.mpic,.tile,.pcard,.wcard,.acard'))});
+document.addEventListener('mouseleave',function(){D.style.opacity=R.style.opacity=0})}
+(function(){var c=document.getElementById('snow');if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.remove();return}
+var x=c.getContext('2d'),W,H,F=[],last=0,on=true;
+function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:-6,r:.8+Math.random()*1.4,v:12+Math.random()*22,a:.15+Math.random()*.3,p:Math.random()*6.28}}
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;var n=Math.min(70,Math.round(W*H/24000));while(F.length<n)F.push(mk(true));F.length=n}
+function tick(t){if(!on)return;var dt=Math.min((t-last)/1000,.05);last=t;x.clearRect(0,0,W,H);x.fillStyle='#fff';
+for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt;f.p+=dt*.8;f.x+=Math.sin(f.p)*8*dt;if(f.y>H+6){F[i]=mk(false);continue}x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+requestAnimationFrame(tick)}
+size();addEventListener('resize',size);
+document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on){last=performance.now();requestAnimationFrame(tick)}});
+requestAnimationFrame(tick)})();
+function watch(el){if(typeof io!=='undefined'&&io)io.observe(el);else el.classList.add('in')}
+var ml=document.getElementById('mech-list');
+if(MECHANICS.length){MECHANICS.forEach(function(m,i){
+var src=(typeof MECH_IMG!=='undefined'&&MECH_IMG[m.img])||m.img||'';
+var c=document.createElement('article');c.className='mcard rv';
+c.innerHTML=(src?'<div class="mpic'+(m.fit==='contain'?' contain':'')+'"><img alt=""></div>':'<div class="mpic empty"><span>Фото скоро</span></div>')+'<div class="mbody"><div class="num"></div><h3></h3></div>';
+if(src){c.querySelector('img').src=src;c.querySelector('img').decoding='async';if(m.fit==='contain')c.querySelector('.mpic').style.setProperty('--bgimg','url('+src+')')}
+c.querySelector('.num').textContent=('0'+(i+1)).slice(-2);c.querySelector('h3').textContent=m.title||'';
+var b=c.querySelector('.mbody');[].concat(m.text||[]).forEach(function(t){var p=document.createElement('p');p.textContent=t;b.appendChild(p)});
+ml.appendChild(c);watch(c)})}
+else{ml.insertAdjacentHTML('afterend','<p class="soon" style="text-align:center">Описания механик скоро появятся.</p>');ml.remove()}
+/* ИГРОКИ + 3D-скин */
+var sv=document.getElementById('sv'),svc=document.getElementById('svc'),svn=document.getElementById('svn'),svfbimg=document.getElementById('svfbimg'),viewer=null,svLoading=null;
+function svScript(cb){if(window.skinview3d)return cb();
+if(!svLoading){svLoading=document.createElement('script');svLoading.src='assets/lib/skinview3d.bundle.js'}
+svLoading.addEventListener('load',function(){cb()});svLoading.addEventListener('error',function(){cb(1)});
+if(!svLoading.parentNode)document.head.appendChild(svLoading)}
+function svClose(){sv.classList.remove('open');if(viewer){try{viewer.dispose()}catch(e){}viewer=null}var old=svc.querySelector('canvas');if(old)old.remove()}
+function sv3d(p,src){
+svn.textContent=p.nick;svc.classList.remove('fb');svfbimg.src=src||'';sv.classList.add('open');unlock('player');
+var old=svc.querySelector('canvas');if(old)old.remove();
+svScript(function(err){
+if(err||!window.skinview3d){svc.classList.add('fb');return}
+try{var cv=document.createElement('canvas');svc.insertBefore(cv,svc.firstChild);
+var r=svc.getBoundingClientRect();
+viewer=new skinview3d.SkinViewer({canvas:cv,width:Math.max(200,r.width),height:Math.max(260,r.height),skin:p.skin});
+viewer.autoRotate=!REDUCED;viewer.autoRotateSpeed=.7;viewer.zoom=.82;
+viewer.animation=new skinview3d.WalkingAnimation();viewer.animation.speed=.6;
+viewer.controls.enableZoom=false;viewer.controls.enablePan=false;
+}catch(e){svc.classList.add('fb')}})}
+document.getElementById('svx').onclick=svClose;
+sv.addEventListener('click',function(e){if(e.target===sv)svClose()});
+addEventListener('resize',function(){if(viewer&&sv.classList.contains('open')){var r=svc.getBoundingClientRect();try{viewer.setSize(Math.max(200,r.width),Math.max(260,r.height))}catch(e){}}});
+/* ДОСТИЖЕНИЯ */
+var toasts=document.getElementById('toasts'),tq=[],tbusy=false;
+function achById(id){for(var i=0;i<ACH.length;i++)if(ACH[i].id===id)return ACH[i]}
+function toastPump(){if(tbusy||!tq.length)return;tbusy=true;var a=tq.shift();
+var t=el('div','toast');t.setAttribute('role','status');var ic=el('div','aico',a.icon);var bx=el('div','');bx.appendChild(el('small','','ДОСТИЖЕНИЕ ПОЛУЧЕНО'));bx.appendChild(el('b','',a.t));t.appendChild(ic);t.appendChild(bx);toasts.appendChild(t);
+requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('in')})});
+setTimeout(function(){t.classList.remove('in')},4300);setTimeout(function(){t.remove();tbusy=false;toastPump()},4900)}
+function unlock(id){if(A[id])return;var a=achById(id);if(!a)return;A[id]=Date.now();stSet('bm_ach',A);tq.push(a);toastPump();renderAch();
+if(id!=='all')setTimeout(function(){if(ACH.every(function(x){return x.id==='all'||A[x.id]}))unlock('all')},600)}
+var agrid=document.getElementById('ach-grid'),abar=document.getElementById('ach-bar'),acnt=document.getElementById('ach-cnt');
+function renderAch(){agrid.textContent='';var n=0;
+ACH.forEach(function(a){var on=!!A[a.id];if(on)n++;
+var c=el('div','acard '+(on?'on':'off'));var hid=a.secret&&!on;
+c.appendChild(el('div','aico',hid?'❓':a.icon));var tx=el('div','atx');tx.appendChild(el('h4','',hid?'???':a.t));tx.appendChild(el('p','',hid?'Секретное достижение':a.d));c.appendChild(tx);agrid.appendChild(c)});
+abar.style.width=(n/ACH.length*100)+'%';acnt.textContent='Получено '+n+' из '+ACH.length}
+renderAch();
+document.getElementById('ach-reset').onclick=function(){if(confirm('Сбросить весь прогресс достижений?')){A={};VIS={};PH={};stSet('bm_ach',A);stSet('bm_vis',VIS);stSet('bm_ph',PH);renderAch()}};
+/* секреты */
+(function(){var n=0,t=null,h=document.querySelector('.hero h1');
+h.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},1800);h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');if(n>=5){unlock('logo');n=0}});
+var K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],ki=0;
+document.addEventListener('keydown',function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;if(k===K[ki]){ki++;if(ki===K.length){ki=0;unlock('konami')}}else{ki=(k===K[0])?1:0}});
+var hr=new Date().getHours();if(hr>=0&&hr<5)setTimeout(function(){unlock('night')},2200);
+setTimeout(function(){unlock('welcome')},1400);
+function end(id,ach){var s=document.getElementById(id);if(s&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)unlock(ach)})},{threshold:.1}).observe(s)}}
+end('rules-end','rules');end('mech-end','mechs')})();
+/* WIKI */
+var wq=document.getElementById('wq'),wkTree=document.getElementById('wk-tree'),wkArt=document.getElementById('wk-art'),wkToc=document.getElementById('wk-toc'),wkOpen={},wkCur='',wtimer=null;
+var WK_ITEMS=[];WIKI.groups.forEach(function(g){g.items.forEach(function(it){it.g=g;WK_ITEMS.push(it)})});
+function wkItem(id){for(var i=0;i<WK_ITEMS.length;i++)if(WK_ITEMS[i].id===id)return WK_ITEMS[i]}
+function wkHref(it){return it.link||('#wiki/'+it.id)}
+function wkText(it){var s=it.t+' '+(it.d||'');(it.sections||[]).forEach(function(x){s+=' '+x.h+' '+x.p.join(' ');if(x.table)x.table.rows.forEach(function(r){s+=' '+r.join(' ')})});return s.toLowerCase()}
+function wkSide(){var q=wq.value.trim().toLowerCase();wkTree.textContent='';
+var home=el('a','wk-home'+(wkCur===''?' on':''),'Главная Wiki');home.href='#wiki';wkTree.appendChild(home);
+var any=false;
+var stars=WIKI_STARS.map(wkItem).filter(function(it){return it&&(!q||wkText(it).indexOf(q)>-1)});
+if(stars.length){any=true;var sb=el('div','wk-grp open wk-star');var sh=el('div','wk-gh','Главное');sb.appendChild(sh);var sl=el('div','wk-gl');
+stars.forEach(function(it){var a=el('a','wk-gi'+(it.id===wkCur?' on':''));a.href=wkHref(it);a.appendChild(el('span','st','★'));a.appendChild(document.createTextNode(it.t));sl.appendChild(a)});sb.appendChild(sl);wkTree.appendChild(sb)}
+WIKI.groups.forEach(function(g){var its=g.items.filter(function(it){return !q||wkText(it).indexOf(q)>-1});if(!its.length)return;any=true;
+var has=its.some(function(it){return it.id===wkCur});var open=q?true:(wkOpen[g.id]!==undefined?wkOpen[g.id]:true);if(has&&!q)open=true;
+var box=el('div','wk-grp'+(open?' open':''));var h=el('button','wk-gh',g.t);h.type='button';h.appendChild(el('i','',''));h.onclick=function(){wkOpen[g.id]=!open;wkSide()};box.appendChild(h);
+var ul=el('div','wk-gl');its.forEach(function(it){var a=el('a','wk-gi'+(it.id===wkCur?' on':''),it.t);a.href=wkHref(it);ul.appendChild(a)});box.appendChild(ul);wkTree.appendChild(box)});
+if(!any)wkTree.appendChild(el('div','wk-none','Ничего не найдено'))}
+function wkTable(T){var w=el('div','wk-tbl'+(T.mono?' mono':'')),t=document.createElement('table'),th=document.createElement('thead'),r=document.createElement('tr');T.head.forEach(function(h){r.appendChild(el('th','',h))});th.appendChild(r);t.appendChild(th);var tb=document.createElement('tbody');T.rows.forEach(function(row){var tr=document.createElement('tr');row.forEach(function(c,i){var td=el('td','',c);td.setAttribute('data-l',T.head[i]);tr.appendChild(td)});tb.appendChild(tr)});t.appendChild(tb);w.appendChild(t);return w}
+/* отметка достоверности по графе «Где найти» */
+function eyeBadge(where){var w=where.toLowerCase();if(w.indexOf('неизвестно')>-1)return ['no','неизвестно'];if(w.indexOf('предположительно')>-1)return ['maybe','предположительно'];return ['ok','проверено']}
+function eyeWhere(where){return where.replace(/\s*\(предположительно\)/i,'')}
+/* трекер очей: отметки хранятся на этом устройстве и попадают в профиль */
+var EYES=stGet('bm_eyes',[]);
+function eyeTable(T){var wrap=el('div');
+var top=el('div','eye-top'),bar=el('div','eye-bar'),bi=el('i'),cnt=el('div','eye-cnt');bar.appendChild(bi);top.appendChild(cnt);top.appendChild(bar);wrap.appendChild(top);
+function count(){var n=T.rows.filter(function(r){return EYES.indexOf(r[0])>-1}).length;cnt.textContent='Найдено '+n+' из '+T.rows.length;bi.style.width=(n/T.rows.length*100)+'%'}
+var lg=el('div','bdg-leg');[['ok','проверено','место подтвердили игроки'],['maybe','предположительно','догадка, пока не проверено'],['no','неизвестно','никто пока не нашёл']].forEach(function(b){var s=el('span');s.appendChild(el('span','bdg '+b[0],b[1]));s.appendChild(document.createTextNode(b[2]));lg.appendChild(s)});wrap.appendChild(lg);
+var head=T.head.slice();var t=wkTable({head:head,rows:T.rows});var trs=t.querySelectorAll('tbody tr');
+T.rows.forEach(function(r,i){var tr=trs[i],c0=tr.children[0],c2=tr.children[2];
+var ck=document.createElement('input');ck.type='checkbox';ck.className='eye-ck';ck.checked=EYES.indexOf(r[0])>-1;ck.setAttribute('aria-label','Я нашёл: '+r[0]);c0.insertBefore(ck,c0.firstChild);tr.classList.toggle('got',ck.checked);
+ck.onchange=function(){EYES=EYES.filter(function(x){return x!==r[0]});if(ck.checked)EYES.push(r[0]);stSet('bm_eyes',EYES);tr.classList.toggle('got',ck.checked);count();if(window.BMS)BMS.syncStats()};
+var b=eyeBadge(r[2]);c2.textContent=b[0]==='no'?'':eyeWhere(r[2]);c2.appendChild(el('span','bdg '+b[0],b[1]))});
+wrap.appendChild(t);var note=el('p','soon','Отмечай найденные очи галочкой. Отметки сохраняются в этом браузере и показываются в твоём профиле.');note.style.fontSize='14px';wrap.appendChild(note);count();return wrap}
+function wkHelp(){var eyes=wkItem('eyes'),T=eyes.sections[0].table,need=T.rows.filter(function(r){return eyeBadge(r[2])[0]!=='ok'});
+var h=el('h2','','Очи, которые нужно найти');h.id='need';wkArt.appendChild(h);
+var ul=el('ul','wk-list');need.forEach(function(r){var li=el('li');li.appendChild(el('b','',r[0]));var b=eyeBadge(r[2]);li.appendChild(el('span','bdg '+b[0],b[1]));ul.appendChild(li)});wkArt.appendChild(ul);
+var r=el('div','wk-help');var a=el('a','btn discord','Написать в Discord');a.href=DISCORD_URL||'#';a.target='_blank';a.rel='noopener';r.appendChild(a);var a2=el('a','btn','Открыть «Очи Эндера»');a2.href='#wiki/eyes';r.appendChild(a2);wkArt.appendChild(r)}
+function wkRender(id){var it=id?wkItem(id):null;if(id&&!it||(it&&it.link))it=null,id='';wkCur=id;wkArt.textContent='';wkToc.textContent='';var heads=[];
+if(!it){wkArt.appendChild(el('h1','',WIKI.title));wkArt.appendChild(el('p','wk-lead',WIKI.intro));
+var sh2=el('h2','','Главное');sh2.id='g-star';wkArt.appendChild(sh2);heads.push(['g-star','Главное']);var su=el('ul','wk-stars');
+WIKI_STARS.map(wkItem).filter(Boolean).forEach(function(x){var li=el('li');var a=el('a');a.href=wkHref(x);a.appendChild(el('b','','★ '+x.t));if(x.d)a.appendChild(el('span','',x.d));li.appendChild(a);su.appendChild(li)});wkArt.appendChild(su);
+WIKI.groups.forEach(function(g){var h=el('h2','',g.t);h.id='g-'+g.id;wkArt.appendChild(h);heads.push([h.id,g.t]);var ul=el('ul','wk-list');
+g.items.forEach(function(x){var li=el('li','');var a=el('a','',x.t);a.href=wkHref(x);li.appendChild(a);if(x.d)li.appendChild(document.createTextNode(' — '+x.d));ul.appendChild(li)});wkArt.appendChild(ul)});
+document.title='Burmalda — Wiki'}
+else{var crumb=el('div','wk-crumb');var c1=el('a','','Wiki');c1.href='#wiki';crumb.appendChild(c1);crumb.appendChild(document.createTextNode(' / '+it.g.t));wkArt.appendChild(crumb);
+wkArt.appendChild(el('h1','',it.t));if(it.d)wkArt.appendChild(el('p','wk-lead',it.d.charAt(0).toUpperCase()+it.d.slice(1)+'.'));
+var src=it.img&&MECH_IMG[it.img];if(src){var pw=el('div','wk-pic'+(it.fit==='contain'?' contain':''));var im=document.createElement('img');im.src=src;im.alt=it.t;im.decoding='async';pw.appendChild(im);wkArt.appendChild(pw)}
+(it.sections||[]).forEach(function(s,i){var h=el('h2','',s.h);h.id='s'+i;wkArt.appendChild(h);heads.push([h.id,s.h]);s.p.forEach(function(t){wkArt.appendChild(el('p','',t))});if(s.table)wkArt.appendChild(it.id==='eyes'?eyeTable(s.table):wkTable(s.table))});
+if(it.help)wkHelp();
+var rel=it.g.items.filter(function(x){return x!==it&&!x.link});if(rel.length){var h=el('h2','','Смотрите также');h.id='rel';wkArt.appendChild(h);heads.push(['rel','Смотрите также']);var ul=el('ul','wk-list');rel.forEach(function(x){var li=el('li','');var a=el('a','',x.t);a.href=wkHref(x);li.appendChild(a);if(x.d)li.appendChild(document.createTextNode(' — '+x.d));ul.appendChild(li)});wkArt.appendChild(ul)}
+document.title='Burmalda — Wiki: '+it.t}
+if(heads.length){wkToc.appendChild(el('div','wk-toc-h','На этой странице'));heads.forEach(function(h){var a=el('a','',h[1]);a.href='#'+h[0];a.onclick=function(e){e.preventDefault();var t=document.getElementById(h[0]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};wkToc.appendChild(a)})}
+wkSide()}
+wq.addEventListener('input',function(){wkSide();clearTimeout(wtimer);if(wq.value.trim().length>=2)wtimer=setTimeout(function(){unlock('wiki')},700)});
+document.getElementById('wk-menu').onclick=function(){document.getElementById('wk-side').classList.toggle('show')};
+wkTree.addEventListener('click',function(e){if(e.target.closest('a'))document.getElementById('wk-side').classList.remove('show')});
+/* ПАРАЛЛАКС ЧЕРЕПА */
+(function(){if(!FINE||REDUCED)return;var hero=document.querySelector('.hero'),hi=document.getElementById('heroimg');
+hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hi.style.transform='scale(1.08) translate('+(-x*28).toFixed(1)+'px,'+(-y*18).toFixed(1)+'px)'});
+hero.addEventListener('mouseleave',function(){hi.style.transform=''})})();
+/* МАРШРУТЫ */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+var TITLES={home:'Burmalda — Minecraft сервер',rules:'Burmalda — Правила',mechanics:'Burmalda — Механики',wiki:'Burmalda — Wiki',feed:'Burmalda — Лента',gallery:'Burmalda — Галерея',profiles:'Burmalda — Профили',achievements:'Burmalda — Достижения',u:'Burmalda — Профиль',me:'Burmalda — Мой профиль','404':'Burmalda — Страница не найдена'},cur=null,NL=document.querySelectorAll('#nav a');
+var NAVP=[].map.call(NL,function(a){return a.dataset.p});
+function show(id){var old=document.querySelector('.page.active'),nw=document.getElementById('p-'+id);cur=id;document.title=TITLES[id];
+if(NAVP.indexOf(id)>-1){VIS[id]=1;stSet('bm_vis',VIS)}if(NAVP.every(function(p){return VIS[p]}))unlock('explorer');
+var navId=id==='u'||id==='me'?'profiles':id;
+NL.forEach(function(a){var on=a.dataset.p===navId;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+function swap(){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active','out')});nw.classList.add('active');scrollTo({top:0,behavior:'instant'});upd()}
+if(old&&old!==nw){old.classList.add('out');setTimeout(function(){if(cur===id)swap()},180)}else{swap()}}
+var SOCIAL={profiles:1,u:1,me:1,feed:1},lastSub='';
+function route(){var parts=location.hash.slice(1).split('/'),h=parts[0];
+if(h==='players'){location.replace('#profiles');return}
+if(h==='')h='home';else if(!TITLES[h]||(h==='u'&&!parts[1]))h='404';
+var sub=h+'/'+(parts[1]||'');
+if(h==='rules'&&cur==='rules'&&parts[1]){ruleHl(decodeURIComponent(parts[1]));return}
+if(cur!==h||sub!==lastSub)show(h);lastSub=sub;
+if(h==='wiki'){wkRender(parts[1]||'');document.title=document.title}
+if(h==='rules'&&parts[1])setTimeout(function(){ruleHl(decodeURIComponent(parts[1]))},450);
+if(SOCIAL[h]&&window.BMS)BMS.route(h,parts)}
+addEventListener('hashchange',route);
+NL.forEach(function(a){a.addEventListener('click',function(e){if(a.dataset.p===cur&&!(cur==='wiki'&&location.hash!=='#wiki')){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lbClose();svClose()}else if(lb.classList.contains('open')){if(e.key==='ArrowRight')lbShow(LBI+1);else if(e.key==='ArrowLeft')lbShow(LBI-1)}});
+route();
+
+
+</script>
+</body>
+</html>
