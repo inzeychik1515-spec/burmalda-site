@@ -1,3 +1,4 @@
+# Burmalda
 [build]
   command = "node scripts/make-config.js"
   publish = "."
