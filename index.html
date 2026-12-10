@@ -23,7 +23,6 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp">
-<link rel="stylesheet" href="assets/app/social.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Rubik:wght@700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#000;--surface:#0a0a0a;--text:#fff;--muted:#a8a8a8;--line:#262626;color-scheme:dark}
@@ -315,6 +314,7 @@ main.sub,#p-gallery .gal{padding-top:152px}
 .wk-tbl tr:hover td{background:rgba(255,255,255,.03)}
 @media (max-width:700px){.wk-tbl thead{display:none}.wk-tbl tr{display:block;border-top:1px solid #2a2a2a;padding:8px 0}.wk-tbl tr:first-child{border-top:0}.wk-tbl td{display:block;border:0;padding:5px 14px;white-space:normal!important}.wk-tbl td:not(:first-child)::before{content:attr(data-l);display:block;font:700 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#8a8a8a;margin-bottom:2px}.wk-tbl td:first-child{font-size:17px}}
 </style>
+<link rel="stylesheet" href="assets/app/social.css">
 <style>[hidden]{display:none!important}
 /* ссылка на пункт правил */
 .rule{position:relative;scroll-margin-top:110px}
@@ -525,6 +525,12 @@ var ACH=[
 {id:"logo",icon:"💀",secret:true,t:"Череп-стражник",d:"Нажать на название BURMALDA пять раз подряд"},
 {id:"night",icon:"🌙",secret:true,t:"Ночная сова",d:"Зайти на сайт глубокой ночью (с 00:00 до 05:00)"},
 {id:"konami",icon:"🕹️",secret:true,t:"Старая школа",d:"Ввести легендарный код: ↑ ↑ ↓ ↓ ← → ← → B A"},
+{id:"first_post",icon:"📝",t:"Первый пост",d:"Опубликовать первый пост в Ленте"},
+{id:"soul",icon:"🤝",t:"Душа компании",d:"Завести 10 друзей на сайте"},
+{id:"talker",icon:"🗣️",t:"Болтун",d:"Написать 50 комментариев"},
+{id:"star",icon:"⭐",t:"Звезда",d:"Получить 50 реакций на профиль, посты и комментарии"},
+{id:"photog",icon:"🖼️",t:"Фотограф Ленты",d:"Опубликовать 10 постов с фото"},
+{id:"ender",icon:"🟣",secret:true,t:"Поймал эндермена",d:"Поймать эндермена, который подглядывает на сайте"},
 {id:"all",icon:"🏆",t:"Легенда Burmalda",d:"Получить все остальные достижения"}
 ];
 </script>
@@ -571,6 +577,7 @@ var ACH=[
 <canvas id="snow"></canvas><div id="prog"></div><div class="cur" id="cd"></div><div class="cur" id="cr"></div>
 <footer>© Burmalda · Не является официальным продуктом Mojang</footer>
 <script src="assets/app/config.js"></script>
+<script src="assets/app/fx.js"></script>
 <script src="assets/app/social.js"></script>
 <script>
 var HERO="assets/img/hero.webp";
@@ -716,7 +723,7 @@ var t=el('div','toast');t.setAttribute('role','status');var ic=el('div','aico',a
 requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('in')})});
 setTimeout(function(){t.classList.remove('in')},4300);setTimeout(function(){t.remove();tbusy=false;toastPump()},4900)}
 function unlock(id){if(A[id])return;var a=achById(id);if(!a)return;A[id]=Date.now();stSet('bm_ach',A);tq.push(a);toastPump();renderAch();
-if(id!=='all')setTimeout(function(){if(ACH.every(function(x){return x.id==='all'||A[x.id]}))unlock('all')},600)}
+if(id!=='all')setTimeout(function(){if(ACH.every(function(x){return x.id==='all'||x.extra||A[x.id]}))unlock('all')},600)}
 var agrid=document.getElementById('ach-grid'),abar=document.getElementById('ach-bar'),acnt=document.getElementById('ach-cnt');
 function renderAch(){agrid.textContent='';var n=0;
 ACH.forEach(function(a){var on=!!A[a.id];if(on)n++;
@@ -801,9 +808,9 @@ var NAVP=[].map.call(NL,function(a){return a.dataset.p});
 function show(id){var old=document.querySelector('.page.active'),nw=document.getElementById('p-'+id);cur=id;document.title=TITLES[id];
 if(NAVP.indexOf(id)>-1){VIS[id]=1;stSet('bm_vis',VIS)}if(NAVP.every(function(p){return VIS[p]}))unlock('explorer');
 var navId=id==='u'||id==='me'?'profiles':id;
-NL.forEach(function(a){var on=a.dataset.p===navId;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.querySelectorAll('#nav a').forEach(function(a){var on=a.dataset.p===navId;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 function swap(){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active','out')});nw.classList.add('active');scrollTo({top:0,behavior:'instant'});upd()}
-if(old&&old!==nw){old.classList.add('out');setTimeout(function(){if(cur===id)swap()},180)}else{swap()}}
+if(old!==nw&&window.BMS&&BMS.pageShown)BMS.pageShown(id);if(old&&old!==nw){old.classList.add('out');setTimeout(function(){if(cur===id)swap()},180)}else{swap()}}
 var SOCIAL={profiles:1,u:1,me:1,feed:1},lastSub='';
 function route(){var parts=location.hash.slice(1).split('/'),h=parts[0];
 if(h==='players'){location.replace('#profiles');return}
